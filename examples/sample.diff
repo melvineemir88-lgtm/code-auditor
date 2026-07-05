@@ -1,0 +1,29 @@
+diff --git a/auth.py b/auth.py
+index 0000000..1111111 100644
+--- a/auth.py
++++ b/auth.py
+@@ -1,3 +1,14 @@
++import hashlib
++
++def check_password(user_input, stored):
++    # compara la contraseña del usuario con la almacenada
++    return user_input == stored
++
++def run_query(user_id):
++    q = "SELECT * FROM users WHERE id = " + user_id
++    return db.execute(q)
++
++def hash_password(pw):
++    return hashlib.md5(pw.encode()).hexdigest()
+diff --git a/transfer.py b/transfer.py
+index 0000000..2222222 100644
+--- a/transfer.py
++++ b/transfer.py
+@@ -1,2 +1,9 @@
++def transfer(account, amount):
++    balance = get_balance(account)
++    # sin validar que amount sea positivo ni que haya saldo
++    set_balance(account, balance - amount)
++    log = open("/tmp/transfers.log", "a")
++    log.write(f"{account}: {amount}\n")
++    # el archivo nunca se cierra
